@@ -1,12 +1,14 @@
 === Broadly for WordPress ===
 Contributors: broadly
-Tested up to: 5.3
+Tested up to: 7.1
 Requires at least: 3.0.3
-Stable tag: 3.0.3
+Stable tag: 3.1.0
 Tags: broadly, marketing, smb, CRM, reviews, webchat, chat, leads, messaging, customers
 
 
 == Description ==
+
+**Broadly for WordPress is no longer supported.** To keep web chat on your site, install the web chat code from Business App (Conversations > Settings > Manage widgets), then deactivate and delete this plugin.
 
 [Broadly](https://broadly.com) allows your business to easily communicate with your customers. Manage your online reputation and customer communications across SMS and email from any device, in real-time.
 
@@ -49,7 +51,17 @@ Contact your Account Manager directly or contact Broadly support at either 1-800
 Learn more about Broadly at [https://broadly.com](https://broadly.com).
 
 
+== Upgrade Notice ==
+
+= 3.1.0 =
+Broadly for WordPress is no longer supported. To keep web chat on your site, install the web chat code from Business App (Conversations > Settings > Manage widgets), then deactivate and delete this plugin.
+
 == Changelog ==
+
+= 3.1.0 =
+Release Date: December 2026
+
+* Shows how to move to Business App web chat on the Plugins and Broadly Setup screens
 
 = 3.0.2 =
 Release Date: November 27, 2019

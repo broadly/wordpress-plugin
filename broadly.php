@@ -5,7 +5,7 @@ Description: Dynamic integration of your Broadly reviews within your existing Wo
 Plugin URL: http://www.broadly.com
 Author: Broadly
 Author URI: http://www.broadly.com/
-Version: 3.0.3
+Version: 3.1.0
 License: GPLv2 or later
 */
 
@@ -22,7 +22,7 @@ if ( ! class_exists( 'Broadly_Plugin' ) ) {
 	 */
 	class Broadly_Plugin {
 
-		public static $version = '3.0.3';
+		public static $version = '3.1.0';
 
 		function __construct() {
 			// Creating the admin menu
@@ -36,6 +36,27 @@ if ( ! class_exists( 'Broadly_Plugin' ) ) {
 
       // Inject webchat script in the header.
 			add_action('wp_head', array( $this, 'add_webchat' ) );
+
+			// Tell admins to move to Business App web chat.
+			add_action( 'admin_notices', array( $this, 'shutdown_notice' ) );
+		}
+
+		/**
+		 * Show the move-to-Business-App notice on the Plugins and Broadly Setup screens
+		 */
+		public function shutdown_notice() {
+			$screen = get_current_screen();
+			if ( ! $screen || ! in_array( $screen->id, array( 'plugins', 'settings_page_broadly' ), true ) || ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
+			?>
+			<div class="notice notice-warning">
+				<p><strong><?php esc_html_e( 'Broadly for WordPress is no longer supported.', 'broadly' ); ?></strong>
+				<?php esc_html_e( 'To keep web chat on your site, install the web chat code from Business App, then deactivate and delete this plugin.', 'broadly' ); ?></p>
+				<p><?php esc_html_e( 'To find the code, go to Business App > Conversations > Settings and click Manage widgets on the Web Chat card. Open your widget and use the WordPress tab in the Floating chat widget section.', 'broadly' ); ?></p>
+				<p><a href="https://help.broadly.com/article/131-broadly-wordpress-setup"><?php esc_html_e( 'Set up web chat', 'broadly' ); ?></a></p>
+			</div>
+			<?php
 		}
 
 		/**
